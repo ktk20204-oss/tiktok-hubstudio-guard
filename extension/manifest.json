@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "TikTok HubStudio Guard",
+  "version": "1.0.0",
+  "description": "5-minute TikTok ad monitor & auto-stopper running inside HubStudio (works while Windows is Win+L locked).",
+  "permissions": [
+    "alarms",
+    "storage",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "http://localhost/*",
+    "https://business.tiktok.com/*",
+    "https://ads.tiktok.com/*",
+    "https://www.tiktok.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "TikTok 投流盯盘助手"
+  }
+}
