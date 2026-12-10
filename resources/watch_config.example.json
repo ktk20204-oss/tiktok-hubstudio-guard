@@ -1,0 +1,127 @@
+{
+  "hubstudio": {
+    "base_url": "http://127.0.0.1:6873/api/v1",
+    "timeout_seconds": 30
+  },
+  "poll_interval_seconds": 300,
+  "poll_jitter_seconds": 30,
+  "dry_run": true,
+  "alert_cooldown_minutes": 30,
+  "logs_dir": "./logs",
+  "notifications": {
+    "feishu": {
+      "enabled": false,
+      "webhook_url": "https://open.feishu.cn/open-apis/bot/v2/hook/REPLACE_ME",
+      "secret": ""
+    },
+    "wecom": {
+      "enabled": false,
+      "webhook_url": "https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=REPLACE_ME"
+    },
+    "pushplus": {
+      "enabled": false,
+      "token": ""
+    },
+    "serverchan": {
+      "enabled": false,
+      "sendkey": ""
+    },
+    "spug_call": {
+      "enabled": false,
+      "webhook_url": "https://push.spug.cc/send/REPLACE_ME",
+      "extra_params": {}
+    },
+    "custom_call_webhook": {
+      "enabled": false,
+      "url": "https://your-voice-gateway.example.com/call",
+      "method": "POST",
+      "headers": {
+        "Authorization": "Bearer REPLACE_ME"
+      },
+      "body_template": {
+        "account": "{account}",
+        "title": "{title}",
+        "message": "{message}",
+        "level": "{level}"
+      }
+    }
+  },
+  "accounts": [
+    {
+      "account_name": "示例账号A-单页投流后台",
+      "container_code": "1937102286",
+      "enabled": true,
+      "dry_run": true,
+      "ad_page_url": "https://business.tiktok.com/",
+      "profile_url": "",
+      "reload_before_read": true,
+      "match_mode": "any",
+      "metrics": {
+        "traffic": {
+          "enabled": true,
+          "label": "流量/曝光",
+          "source": "ad_page",
+          "selector": "xpath=//tr[contains(., 'Campaign_A')]//td[@data-col='impressions']",
+          "regex": "([0-9.,]+\\s*[KMBkmb万亿]?)",
+          "operator": ">=",
+          "target": 50000
+        },
+        "followers": {
+          "enabled": true,
+          "label": "粉丝数",
+          "source": "ad_page",
+          "selector": "xpath=//tr[contains(., 'Campaign_A')]//td[@data-col='follows']",
+          "regex": "([0-9.,]+\\s*[KMBkmb万亿]?)",
+          "operator": ">=",
+          "target": 3000
+        }
+      },
+      "stop_action": {
+        "toggle_selector": "xpath=//tr[contains(., 'Campaign_A')]//*[@role='switch']",
+        "confirm_selector": "",
+        "stopped_check_selector": "xpath=//tr[contains(., 'Campaign_A')]//*[@role='switch']",
+        "stopped_attribute": "aria-checked",
+        "stopped_value": "false",
+        "wait_after_click_seconds": 3
+      }
+    },
+    {
+      "account_name": "示例账号B-双页联动(后台+主页粉丝)",
+      "container_code": "1937109999",
+      "enabled": false,
+      "dry_run": true,
+      "ad_page_url": "https://business.tiktok.com/",
+      "profile_url": "https://www.tiktok.com/@example_handle",
+      "reload_before_read": true,
+      "match_mode": "any",
+      "metrics": {
+        "traffic": {
+          "enabled": false,
+          "label": "流量/曝光",
+          "source": "ad_page",
+          "selector": "",
+          "regex": "([0-9.,]+\\s*[KMBkmb万亿]?)",
+          "operator": ">=",
+          "target": 100000
+        },
+        "followers": {
+          "enabled": true,
+          "label": "主页总粉丝数",
+          "source": "profile",
+          "selector": "[data-e2e='followers-count']",
+          "regex": "([0-9.,]+\\s*[KMBkmb万亿]?)",
+          "operator": ">=",
+          "target": 10000
+        }
+      },
+      "stop_action": {
+        "toggle_selector": "xpath=//tr[contains(., 'Campaign_B')]//*[@role='switch']",
+        "confirm_selector": "button:has-text('Confirm')",
+        "stopped_check_selector": "xpath=//tr[contains(., 'Campaign_B')]//*[@role='switch']",
+        "stopped_attribute": "aria-checked",
+        "stopped_value": "false",
+        "wait_after_click_seconds": 3
+      }
+    }
+  ]
+}
