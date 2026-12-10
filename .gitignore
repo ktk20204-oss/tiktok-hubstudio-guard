@@ -1,0 +1,5 @@
+watch_config.json
+logs/
+__pycache__/
+*.pyc
+.env
