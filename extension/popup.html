@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>TikTok 投流盯盘助手</title>
+  <style>
+    body {
+      width: 360px;
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    h2 {
+      margin: 0 0 10px 0;
+      font-size: 15px;
+      color: #111827;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 4px;
+      font-size: 12px;
+      color: #374151;
+    }
+    input[type="text"],
+    input[type="password"],
+    select {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin: 6px 0 8px 0;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btn-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    button {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #111827;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    button:hover {
+      opacity: 0.92;
+    }
+    .status-box {
+      background: #f3f4f6;
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+    .hint {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <h2>TikTok 投流盯盘助手（Win+L 锁屏可用）</h2>
+
+  <div class="card">
+    <label for="bridgeUrl">本地桥接服务地址</label>
+    <input type="text" id="bridgeUrl" placeholder="http://127.0.0.1:8765" />
+
+    <label for="bridgeToken">安全令牌（可选，与 watch_config.json 一致）</label>
+    <input type="password" id="bridgeToken" placeholder="留空表示不启用 token" />
+
+    <div class="btn-row">
+      <button id="testBridgeBtn" type="button">测试连接并拉取账号</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <label for="accountSelect">绑定当前 HubStudio 窗口对应的账号</label>
+    <select id="accountSelect">
+      <option value="">-- 请先点击“测试连接”或下方手填 --</option>
+    </select>
+    <input type="text" id="accountName" placeholder="账号名称（须与 watch_config.json 一致）" />
+
+    <label class="checkbox-row">
+      <input type="checkbox" id="enabledCheckbox" />
+      <span>启用本窗口 5 分钟自动盯盘（锁屏可用）</span>
+    </label>
+
+    <div class="btn-row">
+      <button id="saveBtn" class="primary" type="button">保存设置</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="btn-row" style="margin-bottom: 6px;">
+      <button id="inspectBtn" type="button">探测当前页元素</button>
+      <button id="dryRunBtn" type="button">立即干跑检测一次</button>
+    </div>
+    <div class="status-box" id="statusBox">正在加载状态...</div>
+    <div class="hint">提示：探测结果会自动保存到本地 logs/last_inspect_latest.json，方便 Agent 校准选择器。</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
