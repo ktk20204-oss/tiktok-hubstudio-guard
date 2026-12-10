@@ -1,4 +1,10 @@
 {
+  "bridge": {
+    "host": "127.0.0.1",
+    "port": 8765,
+    "auth_token": "",
+    "heartbeat_alert_minutes": 20
+  },
   "hubstudio": {
     "base_url": "http://127.0.0.1:6873/api/v1",
     "timeout_seconds": 30
